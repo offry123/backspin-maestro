@@ -119,6 +119,7 @@ export const useGamePage = () => {
     stealResult,
     stealerName,
     countdown,
+    stealWindowSeconds,
     guess,
     isAttemptingSteal,
     handlePlace,

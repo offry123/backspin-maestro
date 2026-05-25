@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect } from 'react'
 import { useGameStore } from '../../store/gameStore'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useIsMobile } from '../../hooks/useMediaQuery'
@@ -8,11 +8,12 @@ import LedDisplay from '../boombox/LedDisplay'
 
 interface Props {
   countdown: number
+  totalSeconds: number
   onStealAttempt: (position: number) => void
   onClose: () => void
 }
 
-export const StealOverlay = ({ countdown, onStealAttempt, onClose }: Props) => {
+export const StealOverlay = ({ countdown, totalSeconds, onStealAttempt, onClose }: Props) => {
   const { currentSong, currentPlayerId, players, stealOriginalPosition } = useGameStore()
   const activePlayer = players.find((p) => p.id === currentPlayerId)
   const activeTimeline = activePlayer?.timeline ?? []
@@ -20,10 +21,6 @@ export const StealOverlay = ({ countdown, onStealAttempt, onClose }: Props) => {
   const [pendingPosition, setPendingPosition] = useState<number | null>(stealOriginalPosition)
   const trapRef = useFocusTrap<HTMLDivElement>(true)
   const isMobile = useIsMobile()
-  const totalRef = useRef(countdown)
-  useEffect(() => {
-    if (countdown > totalRef.current) totalRef.current = countdown
-  }, [countdown])
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -79,7 +76,7 @@ export const StealOverlay = ({ countdown, onStealAttempt, onClose }: Props) => {
           <div
             className="h-full rounded-full"
             style={{
-              width: `${(countdown / totalRef.current) * 100}%`,
+              width: `${(countdown / totalSeconds) * 100}%`,
               background: countdown > 6 ? 'var(--color-good)' : countdown > 3 ? 'var(--color-accent)' : 'var(--color-bad)',
               transition: 'width 1s linear, background-color 0.4s ease',
             }}

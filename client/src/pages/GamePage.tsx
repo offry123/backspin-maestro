@@ -13,6 +13,7 @@ const GamePage = () => {
       {state.isAttemptingSteal && (
         <StealOverlay
           countdown={state.countdown}
+          totalSeconds={state.stealWindowSeconds}
           onStealAttempt={state.handleStealAttempt}
           onClose={() => state.setIsAttemptingSteal(false)}
         />

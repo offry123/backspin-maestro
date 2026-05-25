@@ -28,7 +28,7 @@ const App = () => {
         src.connect(ctx.destination)
         src.start(0)
         ctx.resume().catch(() => {})
-      } catch (_) {}
+      } catch { }
     }
     document.addEventListener('pointerdown', unlock, { once: true })
     return () => document.removeEventListener('pointerdown', unlock)
